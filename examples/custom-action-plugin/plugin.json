@@ -1,0 +1,6 @@
+{
+  "name": "custom_action_plugin",
+  "version": "1.0.0",
+  "entry": "index.js",
+  "capabilities": ["reminder"]
+}

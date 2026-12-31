@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-pet-sdk.example.org/specs/pet.schema.json",
+  "title": "AI Pet Package Contract",
+  "type": "object",
+  "required": ["schema_version", "id", "name", "sprite_sheet", "lifecycle", "ai_capabilities"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-[0-9A-Za-z.-]+)?$"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 64,
+      "pattern": "^[a-z0-9_]+$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "personality": {
+      "type": "string",
+      "maxLength": 500
+    },
+    "sprite_sheet": {
+      "type": "object",
+      "required": ["path", "grid", "cell_size_px", "states", "fallback_state"],
+      "additionalProperties": false,
+      "properties": {
+        "path": { "type": "string", "minLength": 1 },
+        "grid": {
+          "type": "object",
+          "required": ["columns", "rows"],
+          "additionalProperties": false,
+          "properties": {
+            "columns": { "type": "integer", "const": 4 },
+            "rows": { "type": "integer", "const": 4 }
+          }
+        },
+        "cell_size_px": {
+          "type": "object",
+          "required": ["width", "height"],
+          "additionalProperties": false,
+          "properties": {
+            "width": { "type": "integer", "minimum": 64, "maximum": 1024 },
+            "height": { "type": "integer", "minimum": 64, "maximum": 1024 }
+          }
+        },
+        "fallback_state": {
+          "type": "string",
+          "pattern": "^[a-z0-9_]+$",
+          "default": "idle"
+        },
+        "states": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": { "pattern": "^[a-z0-9_]+$" },
+          "additionalProperties": {
+            "type": "object",
+            "required": ["col", "row"],
+            "additionalProperties": false,
+            "properties": {
+              "col": { "type": "integer", "minimum": 0, "maximum": 3 },
+              "row": { "type": "integer", "minimum": 0, "maximum": 3 },
+              "fps": { "type": "number", "minimum": 1, "maximum": 60 },
+              "max_duration_ms": { "type": "integer", "minimum": 0 }
+            }
+          }
+        }
+      }
+    },
+    "lifecycle": {
+      "type": "object",
+      "required": ["default_mode", "idle_timeout_sec"],
+      "additionalProperties": false,
+      "properties": {
+        "default_mode": {
+          "type": "string",
+          "enum": ["on_demand", "scheduled_check", "always_on"],
+          "default": "on_demand"
+        },
+        "idle_timeout_sec": {
+          "type": "integer",
+          "minimum": 5,
+          "maximum": 86400
+        },
+        "scheduled_check_interval_min": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1440
+        },
+        "wake_on_voice": {
+          "type": "boolean",
+          "default": false
+        }
+      }
+    },
+    "ai_capabilities": {
+      "type": "object",
+      "required": ["voice_stt_tts", "screen_vision", "web_doc_control", "preferred_runtime"],
+      "additionalProperties": false,
+      "properties": {
+        "voice_stt_tts": { "type": "boolean", "default": false },
+        "screen_vision": { "type": "boolean", "default": false },
+        "web_doc_control": { "type": "boolean", "default": false },
+        "preferred_runtime": {
+          "type": "string",
+          "enum": ["local", "cloud", "hybrid"],
+          "default": "hybrid"
+        }
+      }
+    }
+  }
+}

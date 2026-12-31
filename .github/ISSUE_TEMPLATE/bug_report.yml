@@ -1,0 +1,17 @@
+name: Bug Report
+description: Report a schema, validator, or SDK issue
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: Describe the issue and expected behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: validator_output
+    attributes:
+      label: Validator Output
+      render: shell

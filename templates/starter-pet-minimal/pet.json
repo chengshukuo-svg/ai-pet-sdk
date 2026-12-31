@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0.0",
+  "id": "starter_pet_minimal",
+  "name": "Starter Pet",
+  "personality": "Friendly minimal placeholder pet.",
+  "sprite_sheet": {
+    "path": "sprite_sheet.png",
+    "grid": {
+      "columns": 4,
+      "rows": 4
+    },
+    "cell_size_px": {
+      "width": 512,
+      "height": 512
+    },
+    "fallback_state": "idle",
+    "states": {
+      "idle": { "col": 0, "row": 0, "fps": 12, "max_duration_ms": 0 },
+      "happy": { "col": 1, "row": 0, "fps": 15, "max_duration_ms": 4000 },
+      "thinking": { "col": 2, "row": 0, "fps": 10, "max_duration_ms": 15000 },
+      "talking": { "col": 3, "row": 0, "fps": 15, "max_duration_ms": 8000 },
+      "sleep": { "col": 0, "row": 1, "fps": 8, "max_duration_ms": 0 }
+    }
+  },
+  "lifecycle": {
+    "default_mode": "on_demand",
+    "idle_timeout_sec": 300,
+    "wake_on_voice": false
+  },
+  "ai_capabilities": {
+    "voice_stt_tts": false,
+    "screen_vision": false,
+    "web_doc_control": false,
+    "preferred_runtime": "hybrid"
+  }
+}
